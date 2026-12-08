@@ -1,0 +1,25 @@
+
+# Java e Maven
+target/
+*.class
+*.jar
+*.war
+
+# Configurações do VS Code e IDEs
+.vscode/
+.idea/
+*.iml
+
+# Arquivos temporários e logs
+*.log
+*.tmp
+
+# Configurações locais e credenciais
+application.properties
+.env
+.env.*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

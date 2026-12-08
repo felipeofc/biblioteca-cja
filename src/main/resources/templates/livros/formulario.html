@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Livro - Biblioteca CJA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
+            max-width: 900px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344054;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <main class="main-content">
+
+        <div class="mb-4">
+            <a th:href="@{/livros}" class="text-decoration-none">
+                <i class="bi bi-arrow-left me-2"></i>Voltar para livros
+            </a>
+
+            <h2 class="fw-bold mt-3"
+                th:text="${livro.id == null ? 'Cadastrar novo livro' : 'Editar livro'}">
+                Cadastrar novo livro
+            </h2>
+
+            <p class="text-secondary">
+                Preencha as informações do livro.
+            </p>
+        </div>
+
+        <div class="form-card">
+
+            <form th:action="@{/livros/salvar}"
+                  th:object="${livro}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-8">
+                        <label class="form-label">Título do livro</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{titulo}"
+                               placeholder="Digite o título do livro"
+                               maxlength="200"
+                               required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Autor</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{autor}"
+                               placeholder="Nome do autor"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Categoria</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{categoria}"
+                               placeholder="Ex.: Romance">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Editora</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{editora}"
+                               placeholder="Nome da editora">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Ano de publicação</label>
+                        <input type="number"
+                               class="form-control"
+                               th:field="*{anoPublicacao}"
+                               placeholder="Ex.: 2020"
+                               min="1000"
+                               max="2100">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quantidade de exemplares</label>
+                        <input type="number"
+                               class="form-control"
+                               th:field="*{quantidade}"
+                               min="0"
+                               value="1"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+
+                    <a th:href="@{/livros}" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-2"></i>Salvar livro
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

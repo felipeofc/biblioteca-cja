@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biblioteca CJA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Ícones -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background-color: #17365d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar a {
+            color: #dbe5f1;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background-color: #254b78;
+            color: white;
+        }
+
+        .sidebar .active {
+            background-color: #2d5d91;
+            color: white;
+        }
+
+        .card-dashboard {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .user-area {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- MENU LATERAL -->
+        <aside class="col-md-3 col-lg-2 sidebar p-3">
+
+            <!-- LOGO / NOME -->
+            <h4 class="mb-4 mt-2">
+                <i class="bi bi-book"></i>
+                Biblioteca CJA
+            </h4>
+
+            <!-- MENU -->
+            <a href="/dashboard" class="active">
+                <i class="bi bi-grid me-2"></i>
+                Dashboard
+            </a>
+
+            <a href="/livros">
+                <i class="bi bi-book-half me-2"></i>
+                Livros
+            </a>
+
+            <a href="/usuarios">
+                <i class="bi bi-people me-2"></i>
+                Usuários
+            </a>
+
+            <a href="/emprestimos">
+                <i class="bi bi-arrow-left-right me-2"></i>
+                Empréstimos
+            </a>
+
+            <!-- USUÁRIO E LOGOUT -->
+            <div class="user-area">
+
+                <div class="text-white mb-3">
+                    <i class="bi bi-person-circle me-2"></i>
+                    <span th:text="${usuarioLogado}">Usuário</span>
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn btn-outline-light w-100">
+                        <i class="bi bi-box-arrow-left me-2"></i>
+                        Sair
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="col-md-9 col-lg-10 p-4">
+
+            <!-- CABEÇALHO -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h2 class="fw-bold">Dashboard</h2>
+                    <p class="text-muted mb-0">
+                        Bem-vindo ao sistema de gerenciamento da biblioteca.
+                    </p>
+                </div>
+
+                <div class="text-muted">
+                    <i class="bi bi-calendar3 me-1"></i>
+                    Biblioteca CJA
+                </div>
+
+            </div>
+
+            <!-- CARDS -->
+            <div class="row g-3 mb-4">
+
+                <!-- TOTAL DE LIVROS -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="card card-dashboard p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <p class="text-muted mb-1">Total de livros</p>
+                                <h3 class="fw-bold">0</h3>
+                            </div>
+
+                            <div class="icon-box bg-primary-subtle text-primary">
+                                <i class="bi bi-book"></i>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- USUÁRIOS -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="card card-dashboard p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <p class="text-muted mb-1">Usuários cadastrados</p>
+                                <h3 class="fw-bold">0</h3>
+                            </div>
+
+                            <div class="icon-box bg-success-subtle text-success">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPRÉSTIMOS -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="card card-dashboard p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <p class="text-muted mb-1">Empréstimos ativos</p>
+                                <h3 class="fw-bold">0</h3>
+                            </div>
+
+                            <div class="icon-box bg-warning-subtle text-warning">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATRASOS -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="card card-dashboard p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <p class="text-muted mb-1">Atrasos</p>
+                                <h3 class="fw-bold">0</h3>
+                            </div>
+
+                            <div class="icon-box bg-danger-subtle text-danger">
+                                <i class="bi bi-clock"></i>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ATIVIDADES RECENTES -->
+            <div class="card card-dashboard p-4">
+
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Atividades recentes
+                </h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Usuário</th>
+                                <th>Livro</th>
+                                <th>Data do empréstimo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Nenhuma atividade registrada.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+</body>
+</html>
